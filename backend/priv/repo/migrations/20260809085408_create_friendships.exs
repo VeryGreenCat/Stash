@@ -3,13 +3,14 @@ defmodule Backend.Repo.Migrations.CreateFriendships do
 
   def change do
     create table(:friendships) do
-      add :user_id, references(:users, on_delete: :nothing)
-      add :friend_id, references(:users, on_delete: :nothing)
+      add(:user_id, references(:users, on_delete: :delete_all), null: false)
+      add(:friend_id, references(:users, on_delete: :delete_all), null: false)
 
       timestamps(type: :utc_datetime)
     end
 
     create index(:friendships, [:user_id])
     create index(:friendships, [:friend_id])
+    create unique_index(:friendships, [:user_id, :friend_id])
   end
 end

@@ -3,8 +3,8 @@ defmodule Backend.Repo.Migrations.CreateLetters do
 
   def change do
     create table(:letters) do
-      add :body, :string
-      add :friendship_id, references(:friendships, on_delete: :nothing)
+      add(:body, :string, null: false)
+      add(:friendship_id, references(:friendships, on_delete: :delete_all), null: false)
 
       timestamps(type: :utc_datetime)
     end

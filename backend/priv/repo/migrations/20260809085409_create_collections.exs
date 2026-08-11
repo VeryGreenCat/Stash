@@ -3,8 +3,8 @@ defmodule Backend.Repo.Migrations.CreateCollections do
 
   def change do
     create table(:collections) do
-      add :name, :string
-      add :user_id, references(:users, on_delete: :nothing)
+      add(:name, :string, null: false)
+      add(:user_id, references(:users, on_delete: :delete_all), null: false)
 
       timestamps(type: :utc_datetime)
     end
